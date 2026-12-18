@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>IPR Atlas embed test — barlavento.eco</title>
+<style>
+  body { margin: 0; font: 16px/1.5 system-ui, -apple-system, sans-serif; color: #222; background: #f6f5f0; }
+  header, section { padding: 1rem 1.25rem; }
+  header { background: #2f4a3a; color: #fff; }
+  header h1 { margin: 0 0 .25rem; font-size: 1.3rem; }
+  #vp { font-family: ui-monospace, monospace; font-size: .85rem; opacity: .85; }
+  h2 { font-size: 1.05rem; margin: 1.5rem 0 .25rem; }
+  p.note { margin: 0 0 .75rem; font-size: .9rem; color: #555; }
+  .frame { background: #fff; border: 1px solid #ccc; }
+  .filler { height: 40vh; display: flex; align-items: center; justify-content: center; color: #888; border: 1px dashed #bbb; }
+  footer { padding: 2rem 1.25rem; font-size: .85rem; color: #666; }
+</style>
+</head>
+<body>
+<header>
+  <h1>IPR Atlas embed test</h1>
+  <div id="vp"></div>
+</header>
+
+<section>
+  <h2>1 · Nuno's snippet, exactly as sent (height 600)</h2>
+  <p class="note">On a phone: try to scroll the page past the map with one finger. Does the map grab the gesture?</p>
+  <div class="frame">
+    <iframe src="https://atlas.regenerativo.pt/?org=22346" width="100%" height="600" style="border:0" allow="geolocation; fullscreen" loading="lazy" title="Barlavento.eco no Atlas"></iframe>
+  </div>
+
+  <div class="filler">page content below the map (scroll test)</div>
+
+  <h2>2 · Tall version (85% of the screen height)</h2>
+  <p class="note">Closer to how the current Projects Map page fills the screen.</p>
+  <div class="frame">
+    <iframe src="https://atlas.regenerativo.pt/?org=22346" width="100%" style="border:0; height:85vh" allow="geolocation; fullscreen" loading="lazy" title="Barlavento.eco no Atlas (tall)"></iframe>
+  </div>
+
+  <h2>3 · English interface (/en/), height 600</h2>
+  <p class="note">Does the language path carry the org view? (For the /en/ page of the site.)</p>
+  <div class="frame">
+    <iframe src="https://atlas.regenerativo.pt/en/?org=22346" width="100%" height="600" style="border:0" allow="geolocation; fullscreen" loading="lazy" title="Barlavento.eco on the Atlas (EN)"></iframe>
+  </div>
+
+  <h2>4 · Phone-friendly: never taller than 60% of the screen</h2>
+  <p class="note">600 px on a large screen, but on a phone it leaves room above and below to swipe the page with one finger.</p>
+  <div class="frame">
+    <iframe src="https://atlas.regenerativo.pt/?org=22346" width="100%" style="border:0; height:min(600px, 60vh)" allow="geolocation; fullscreen" loading="lazy" title="Barlavento.eco no Atlas (phone-friendly)"></iframe>
+  </div>
+
+  <h2>5 · For comparison: the current Restor embed</h2>
+  <div class="frame">
+    <iframe src="https://restor.eco/embed/collections/8896b0b1-173a-42f1-9ea3-8151e3abb1b9/" width="100%" height="600" style="border:0" loading="lazy" title="Restor collection (current)"></iframe>
+  </div>
+</section>
+
+<footer>Temporary test page, not part of barlavento.eco and not a design decision. Discussion: <a href="https://github.com/barlavento-eco/barlavento-eco.github.io/discussions/62">barlavento-eco.github.io#62</a>.</footer>
+
+<script>
+  function show() {
+    document.getElementById('vp').textContent =
+      'viewport ' + window.innerWidth + ' × ' + window.innerHeight + ' px · ' +
+      (window.isSecureContext ? 'secure (https)' : 'NOT secure: "locate me" will not work');
+  }
+  show(); window.addEventListener('resize', show);
+</script>
+</body>
+</html>
